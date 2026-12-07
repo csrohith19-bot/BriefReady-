@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: briefready
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    numInstances: 1
+    healthCheckPath: /api/health
+    renderSubdomainPolicy: enabled
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATA_DIR
+        value: /var/lib/briefready
+      - key: COOKIE_SECURE
+        value: "1"
+    disk:
+      name: briefready-data
+      mountPath: /var/lib/briefready
+      sizeGB: 1

@@ -1,0 +1,7 @@
+.env
+backend/data/
+node_modules/
+.vercel/
+.env.local
+*.sqlite
+*.sqlite-*
